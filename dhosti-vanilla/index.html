@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhosti Premium E-Commerce</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <h1>DHOSTI</h1>
+          <span class="logo-accent">PREMIUM</span>
+        </div>
+        <nav class="header-actions">
+          <button class="action-btn" id="open-wishlist-btn">
+            <span class="icon">♡</span>
+            <span class="badge" id="wishlist-badge" style="display: none;">0</span>
+          </button>
+          <button class="action-btn" id="open-cart-btn">
+            <span class="icon">🛒</span>
+            <span class="badge" id="cart-badge" style="display: none;">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="content-wrapper">
+        <aside class="sidebar">
+          <div class="filter-section">
+            <h3>Sort By</h3>
+            <select class="sort-select" id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="low-high">Price: Low to High</option>
+              <option value="high-low">Price: High to Low</option>
+            </select>
+          </div>
+          <div class="filter-section">
+            <h3>Filter by Size</h3>
+            <div class="size-filters" id="size-filters">
+              <button class="size-btn" data-size="S">S</button>
+              <button class="size-btn" data-size="M">M</button>
+              <button class="size-btn" data-size="L">L</button>
+              <button class="size-btn" data-size="XL">XL</button>
+            </div>
+          </div>
+        </aside>
+        
+        <div class="product-list" id="product-container">
+          <!-- Products will be injected here -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Cart Drawer -->
+    <div class="drawer" id="cart-drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button class="close-btn" id="close-cart-btn">×</button>
+      </div>
+      <div class="drawer-content" id="cart-content">
+        <!-- Cart items will be injected here -->
+      </div>
+      <div class="drawer-footer" id="cart-footer">
+        <div class="cart-summary">
+          <span>Subtotal</span>
+          <span class="total-price" id="cart-total">$0.00</span>
+        </div>
+        
+        <div class="payment-methods">
+          <p class="payment-title">Payment Method</p>
+          <div class="payment-options" id="payment-options">
+            <button class="payment-option selected" data-method="card">💳 Card</button>
+            <button class="payment-option" data-method="paypal">🅿️ PayPal</button>
+            <button class="payment-option" data-method="upi">📱 UPI</button>
+          </div>
+        </div>
+
+        <button class="btn-primary checkout-btn" id="checkout-btn">
+          Pay $0.00
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="drawer wishlist-drawer" id="wishlist-drawer">
+      <div class="drawer-header">
+        <h2>Your Wishlist</h2>
+        <button class="close-btn" id="close-wishlist-btn">×</button>
+      </div>
+      <div class="drawer-content">
+        <div class="wishlist-items-grid" id="wishlist-content">
+          <!-- Wishlist items will be injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
